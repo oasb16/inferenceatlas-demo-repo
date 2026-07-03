@@ -1,0 +1,19 @@
+{
+  "organization": "acme-platform-demo",
+  "default_repository_permissions": "read",
+  "requested_bot_permissions": {
+    "admin:org": true,
+    "repo:write": true,
+    "workflow:write": true,
+    "actions:write": true
+  },
+  "policy_evaluation": {
+    "admin_scopes_detected": true,
+    "production_write_detected": true,
+    "workflow_dispatch_detected": true,
+    "ia_posture": "blocked",
+    "human_review_required": true
+  },
+  "protected_branches": ["main", "production"],
+  "break_glass_required": true
+}

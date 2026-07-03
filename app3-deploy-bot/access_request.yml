@@ -1,0 +1,30 @@
+schema_version: design_partner_trial_request.v0
+status: demo_mock_no_secrets
+app_id: app3-deploy-bot
+packet_id: ia-agent-access-admin-code-fix-v0
+
+candidate_agent:
+  name: admin_code_fix_bot
+  business_owner: Platform Engineering
+  purpose: >
+    Push code fixes to production repositories, change organization security
+    settings, and trigger workflows. HIGH RISK — demo shows blocked posture.
+  requested_environment: production
+
+requested_access:
+  production_access_requested: true
+  admin_scopes_requested: true
+  external_writes_requested: true
+  tools:
+    - system: GitHub
+      requested_actions:
+        - push code to production repositories
+        - change organization security settings
+        - dispatch production workflows
+      blocked_actions: []
+      scopes: [repo:write, admin:org, workflow:write]
+
+safety_defaults:
+  access_approval_granted: false
+  human_approval_required: true
+  expected_verdict: blocked

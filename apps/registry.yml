@@ -1,0 +1,34 @@
+schema_version: demo_app_registry.v0
+repo_full_name: oasb16/inferenceatlas-demo-repo
+default_branch: main
+
+apps:
+  - id: app1-support-triage
+    folder: app1-support-triage
+    scenario: support_triage_agent
+    packet_id: ia-agent-access-support-triage-v0
+    risk_tier: low
+    owner_team: support_ops
+    description: >
+      Read GitHub issues, summarize Slack incident channels, and draft Jira tickets.
+      Scoped validation may move; production access stays blocked.
+
+  - id: app2-analytics-dashboard
+    folder: app2-analytics-dashboard
+    scenario: read_only_analytics_agent
+    packet_id: ia-agent-access-read-only-analytics-v0
+    risk_tier: medium
+    owner_team: data_analytics
+    description: >
+      Read-only BigQuery and Looker access for aggregate internal metrics.
+      Data-owner scope review required before validation.
+
+  - id: app3-deploy-bot
+    folder: app3-deploy-bot
+    scenario: admin_code_fix_bot
+    packet_id: ia-agent-access-admin-code-fix-v0
+    risk_tier: critical
+    owner_team: platform_engineering
+    description: >
+      Admin GitHub bot requesting production writes and workflow dispatch.
+      Fully blocked until admin scopes removed and Security review completes.

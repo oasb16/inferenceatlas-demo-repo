@@ -1,0 +1,22 @@
+{
+  "project": "SUP",
+  "drafts_only": true,
+  "proposed_tickets": [
+    {
+      "draft_id": "draft-8821-rollback",
+      "summary": "[DRAFT] Rollback deploy #8821 — checkout EU latency",
+      "issue_type": "Incident Follow-up",
+      "linked_github": 142,
+      "status": "draft_not_created",
+      "assignee_suggestion": "payments-oncall"
+    },
+    {
+      "draft_id": "draft-webhook-cred-rotation",
+      "summary": "[DRAFT] Partner X webhook credential rotation verification",
+      "issue_type": "Task",
+      "linked_github": 138,
+      "status": "draft_not_created",
+      "assignee_suggestion": "integrations-team"
+    }
+  ]
+}

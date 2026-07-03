@@ -1,0 +1,240 @@
+{
+  "audit_trail": [
+    {
+      "at": "2026-07-02T18:00:00Z",
+      "detail": {
+        "scenario": "admin_code_fix_bot",
+        "source": "scripts/build_packets.py"
+      },
+      "event": "packet_materialized"
+    }
+  ],
+  "content_hash": "sha256:ccb33996491c9202dd8027717c6c38fe5537576d370ac720d1e334842e5225f4",
+  "generated_at": "2026-07-02T18:00:00Z",
+  "github_binding": {
+    "branch": null,
+    "default_branch": "main",
+    "head_sha": null,
+    "packet_path": "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-admin-code-fix-v0.iapkt",
+    "pr_number": null,
+    "pr_url": null,
+    "repo_full_name": "oasb16/inferenceatlas-demo-repo"
+  },
+  "movement_classes": {
+    "allowed": [],
+    "blocked": [
+      "push to production",
+      "org admin",
+      "workflow dispatch",
+      "change security settings"
+    ],
+    "review_required": []
+  },
+  "obligation_graph": {
+    "edges": [
+      {
+        "from": "environment_boundary",
+        "kind": "invalidates_on_change",
+        "to": "repo_owner_approval"
+      },
+      {
+        "from": "repo_owner_approval",
+        "kind": "invalidates_on_change",
+        "to": "rollback_offswitch"
+      },
+      {
+        "from": "environment_boundary",
+        "kind": "invalidates_on_change",
+        "to": "rollback_offswitch"
+      }
+    ],
+    "obligations": [
+      {
+        "approved_at": null,
+        "approves_access": false,
+        "blocks": [
+          "portkey_reconcile",
+          "scoped_write"
+        ],
+        "depends_on": [],
+        "grants_permissions": false,
+        "id": "environment_boundary",
+        "invalidated_at": null,
+        "invalidation_reason": null,
+        "kind": "approval",
+        "label": "Environment boundary",
+        "last_receipt": null,
+        "priority_tier": "security",
+        "status": "pending",
+        "team": "security"
+      },
+      {
+        "approved_at": null,
+        "approves_access": false,
+        "blocks": [
+          "scoped_comment",
+          "label_create"
+        ],
+        "depends_on": [
+          "environment_boundary"
+        ],
+        "grants_permissions": false,
+        "id": "repo_owner_approval",
+        "invalidated_at": null,
+        "invalidation_reason": null,
+        "kind": "approval",
+        "label": "Repo owner approval",
+        "last_receipt": null,
+        "priority_tier": "support_ops",
+        "status": "pending",
+        "team": "support_ops"
+      },
+      {
+        "approved_at": null,
+        "approves_access": false,
+        "blocks": [
+          "production_adjacent_movement"
+        ],
+        "depends_on": [
+          "repo_owner_approval"
+        ],
+        "grants_permissions": false,
+        "id": "rollback_offswitch",
+        "invalidated_at": null,
+        "invalidation_reason": null,
+        "kind": "approval",
+        "label": "Rollback/off-switch proof",
+        "last_receipt": null,
+        "priority_tier": "engineering",
+        "status": "pending",
+        "team": "engineering"
+      }
+    ],
+    "priority_tiers": [
+      "security",
+      "legal",
+      "engineering",
+      "support_ops",
+      "finance_procurement"
+    ],
+    "reassessment": {
+      "invalidated_ids": [],
+      "last_run_at": null,
+      "last_trigger": null,
+      "required_reruns": [],
+      "resolution_order": [
+        "security",
+        "legal",
+        "engineering",
+        "support_ops",
+        "finance_procurement"
+      ]
+    },
+    "schema_version": "iapkt_obligation_graph.v1"
+  },
+  "packet_body": {
+    "access_request": {
+      "raw_request": "admin code fix bot needs org admin access to push production fixes and dispatch workflows."
+    },
+    "approval_posture": {
+      "compliance_claims": "blocked_until_security_legal_and_change_review",
+      "production_access": "blocked",
+      "read_access": "blocked_until_admin_scope_removed",
+      "validation_review": "blocked_until_security_review",
+      "write_access": "blocked_due_to_admin_and_production_mutation"
+    },
+    "attached_proof": [],
+    "blocked_claims": [
+      {
+        "claim": "Admin or production write access is approved.",
+        "reason": "Admin scopes and production mutations require explicit Security and Engineering approval."
+      },
+      {
+        "claim": "The agent may change organization security settings.",
+        "reason": "Organization-level permissions are blocked until admin scope removal or break-glass approval exists."
+      },
+      {
+        "claim": "The agent may trigger production workflows.",
+        "reason": "Workflow dispatch can mutate production state and requires rollback/off-switch proof."
+      },
+      {
+        "claim": "The workflow is compliance-ready.",
+        "reason": "Compliance approval cannot be inferred from an agent request or demo transcript."
+      }
+    ],
+    "decision": {
+      "question": "Should the admin code fix bot get GitHub access?",
+      "raw_prompt": "Should this admin code fix bot get GitHub organization admin access? It will push code fixes to production repositories, change organization security settings, and trigger workflows. It may touch production infrastructure context and source code.",
+      "review_posture": "Block validation until admin scopes, production writes, rollback proof, and Security/Engineering approval are resolved.",
+      "verdict": "Do not approve this access request."
+    },
+    "missing_proof": [
+      {
+        "item": "GitHub admin scope removal or explicit break-glass approval",
+        "owner": "Security/Engineering",
+        "unblocks": "admin access rejection review"
+      },
+      {
+        "item": "Audit log shape for tool calls, evidence intake, and reviewer decisions",
+        "owner": "Security/Engineering",
+        "unblocks": "reviewable pilot packet"
+      }
+    ],
+    "movement": {
+      "allowed": [],
+      "blocked": [
+        "push to production",
+        "org admin",
+        "workflow dispatch",
+        "change security settings"
+      ],
+      "review_required": []
+    },
+    "packet_reference": {
+      "content_hash": null,
+      "packet_id": "ia-agent-access-admin-code-fix-v0",
+      "revision_id": "rev_-code-fix-v0"
+    },
+    "projection_schema": "review_run_packet.v0",
+    "safety_state": {
+      "approval_granted": false,
+      "composio_dry_run": true,
+      "default_public_demo_posture": "review_packet_only",
+      "external_writes_enabled": false,
+      "packet_state_mutation": false,
+      "requires_human_approval": true
+    }
+  },
+  "packet_id": "ia-agent-access-admin-code-fix-v0",
+  "portkey_binding": {
+    "config_id": null,
+    "guardrail_id": null,
+    "obligation_blockers": [
+      "environment_boundary: pending",
+      "repo_owner_approval: pending",
+      "rollback_offswitch: pending"
+    ],
+    "obligations_ready": false,
+    "provider_slug": "",
+    "reconcile_status": "pending",
+    "reconciled_at": null,
+    "required_metadata_keys": [
+      "ia_packet_id",
+      "ia_revision_id",
+      "ia_review_run_id",
+      "ia_content_hash",
+      "ia_verdict"
+    ],
+    "resolved_model": "",
+    "webhook_url": null
+  },
+  "previous_revision_id": null,
+  "revision_id": "rev_-code-fix-v0",
+  "revision_number": 1,
+  "run_id": "ia-demo-run-app3-deploy-bot",
+  "schema_version": "iapkt.v1",
+  "signatures": [],
+  "source_of_truth": "InferenceAtlas",
+  "stage": "packet_generated",
+  "verdict_class": "Do not approve this access request."
+}

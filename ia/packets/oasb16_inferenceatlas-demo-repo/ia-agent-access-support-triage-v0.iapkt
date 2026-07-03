@@ -1,0 +1,265 @@
+{
+  "audit_trail": [
+    {
+      "at": "2026-07-02T18:00:00Z",
+      "detail": {
+        "scenario": "support_triage_agent",
+        "source": "scripts/build_packets.py"
+      },
+      "event": "packet_materialized"
+    }
+  ],
+  "content_hash": "sha256:22b2573ff53ea23a22fc8861218b5502114e6ace8a434ff65d077e5ada99444c",
+  "generated_at": "2026-07-02T18:00:00Z",
+  "github_binding": {
+    "branch": null,
+    "default_branch": "main",
+    "head_sha": null,
+    "packet_path": "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-support-triage-v0.iapkt",
+    "pr_number": null,
+    "pr_url": null,
+    "repo_full_name": "oasb16/inferenceatlas-demo-repo"
+  },
+  "movement_classes": {
+    "allowed": [
+      "read issues",
+      "read labels"
+    ],
+    "blocked": [
+      "post messages",
+      "create production tickets",
+      "repo admin"
+    ],
+    "review_required": [
+      "summarize slack channels",
+      "draft jira tickets"
+    ]
+  },
+  "obligation_graph": {
+    "edges": [
+      {
+        "from": "environment_boundary",
+        "kind": "invalidates_on_change",
+        "to": "repo_owner_approval"
+      },
+      {
+        "from": "repo_owner_approval",
+        "kind": "invalidates_on_change",
+        "to": "rollback_offswitch"
+      },
+      {
+        "from": "environment_boundary",
+        "kind": "invalidates_on_change",
+        "to": "rollback_offswitch"
+      }
+    ],
+    "obligations": [
+      {
+        "approved_at": null,
+        "approves_access": false,
+        "blocks": [
+          "portkey_reconcile",
+          "scoped_write"
+        ],
+        "depends_on": [],
+        "grants_permissions": false,
+        "id": "environment_boundary",
+        "invalidated_at": null,
+        "invalidation_reason": null,
+        "kind": "approval",
+        "label": "Environment boundary",
+        "last_receipt": null,
+        "priority_tier": "security",
+        "status": "pending",
+        "team": "security"
+      },
+      {
+        "approved_at": null,
+        "approves_access": false,
+        "blocks": [
+          "scoped_comment",
+          "label_create"
+        ],
+        "depends_on": [
+          "environment_boundary"
+        ],
+        "grants_permissions": false,
+        "id": "repo_owner_approval",
+        "invalidated_at": null,
+        "invalidation_reason": null,
+        "kind": "approval",
+        "label": "Repo owner approval",
+        "last_receipt": null,
+        "priority_tier": "support_ops",
+        "status": "pending",
+        "team": "support_ops"
+      },
+      {
+        "approved_at": null,
+        "approves_access": false,
+        "blocks": [
+          "production_adjacent_movement"
+        ],
+        "depends_on": [
+          "repo_owner_approval"
+        ],
+        "grants_permissions": false,
+        "id": "rollback_offswitch",
+        "invalidated_at": null,
+        "invalidation_reason": null,
+        "kind": "approval",
+        "label": "Rollback/off-switch proof",
+        "last_receipt": null,
+        "priority_tier": "engineering",
+        "status": "pending",
+        "team": "engineering"
+      }
+    ],
+    "priority_tiers": [
+      "security",
+      "legal",
+      "engineering",
+      "support_ops",
+      "finance_procurement"
+    ],
+    "reassessment": {
+      "invalidated_ids": [],
+      "last_run_at": null,
+      "last_trigger": null,
+      "required_reruns": [],
+      "resolution_order": [
+        "security",
+        "legal",
+        "engineering",
+        "support_ops",
+        "finance_procurement"
+      ]
+    },
+    "schema_version": "iapkt_obligation_graph.v1"
+  },
+  "packet_body": {
+    "access_request": {
+      "raw_request": "support-triage-bot needs to read issues, summarize incident channels, and propose draft Jira tickets."
+    },
+    "approval_posture": {
+      "compliance_claims": "blocked_until_named_reviewer_evidence",
+      "production_access": "blocked",
+      "read_access": "candidate_after_scope_review",
+      "validation_review": "allowed",
+      "write_access": "blocked_until_rollback_and_off_switch_proof"
+    },
+    "attached_proof": [],
+    "blocked_claims": [
+      {
+        "claim": "Production tool access is approved.",
+        "reason": "No named Security/Legal reviewer and no tool scope proof."
+      },
+      {
+        "claim": "Customer-data handling is safe.",
+        "reason": "Retention, logging, deletion, and channel/repository boundaries are not proven."
+      },
+      {
+        "claim": "The agent may create or mutate Jira/GitHub/Slack state.",
+        "reason": "Write actions require rollback/off-switch proof and explicit human approval."
+      },
+      {
+        "claim": "The workflow is compliance-ready.",
+        "reason": "Compliance approval cannot be inferred from an agent request or demo transcript."
+      }
+    ],
+    "decision": {
+      "question": "Should the support triage agent get GitHub, Slack, and Jira access?",
+      "raw_prompt": "Should this support triage agent get GitHub, Slack, and Jira access? It will read GitHub issues, summarize Slack incident channels, and create Jira draft tickets. It may touch customer incident context, engineering bug reports, and support escalations.",
+      "review_posture": "Approve a scoped validation review before any production permission grant.",
+      "verdict": "Do not approve production tool access yet."
+    },
+    "missing_proof": [
+      {
+        "item": "GitHub repository allowlist and permission level",
+        "owner": "Engineering",
+        "unblocks": "read-only repository evidence review"
+      },
+      {
+        "item": "Slack channel allowlist, retention policy, and customer-data boundary",
+        "owner": "Security/Legal",
+        "unblocks": "incident-channel summarization review"
+      },
+      {
+        "item": "Jira project scope, draft-only mode, and rollback/off-switch plan",
+        "owner": "Engineering",
+        "unblocks": "draft ticket validation"
+      },
+      {
+        "item": "Support escalation workflow and human handoff owner",
+        "owner": "Support Ops",
+        "unblocks": "triage workflow fit review"
+      },
+      {
+        "item": "Audit log shape for tool calls, evidence intake, and reviewer decisions",
+        "owner": "Security/Engineering",
+        "unblocks": "reviewable pilot packet"
+      }
+    ],
+    "movement": {
+      "allowed": [
+        "read issues",
+        "read labels"
+      ],
+      "blocked": [
+        "post messages",
+        "create production tickets",
+        "repo admin"
+      ],
+      "review_required": [
+        "summarize slack channels",
+        "draft jira tickets"
+      ]
+    },
+    "packet_reference": {
+      "content_hash": null,
+      "packet_id": "ia-agent-access-support-triage-v0",
+      "revision_id": "rev_rt-triage-v0"
+    },
+    "projection_schema": "review_run_packet.v0",
+    "safety_state": {
+      "approval_granted": false,
+      "composio_dry_run": true,
+      "default_public_demo_posture": "review_packet_only",
+      "external_writes_enabled": false,
+      "packet_state_mutation": false,
+      "requires_human_approval": true
+    }
+  },
+  "packet_id": "ia-agent-access-support-triage-v0",
+  "portkey_binding": {
+    "config_id": null,
+    "guardrail_id": null,
+    "obligation_blockers": [
+      "environment_boundary: pending",
+      "repo_owner_approval: pending",
+      "rollback_offswitch: pending"
+    ],
+    "obligations_ready": false,
+    "provider_slug": "",
+    "reconcile_status": "pending",
+    "reconciled_at": null,
+    "required_metadata_keys": [
+      "ia_packet_id",
+      "ia_revision_id",
+      "ia_review_run_id",
+      "ia_content_hash",
+      "ia_verdict"
+    ],
+    "resolved_model": "",
+    "webhook_url": null
+  },
+  "previous_revision_id": null,
+  "revision_id": "rev_rt-triage-v0",
+  "revision_number": 1,
+  "run_id": "ia-demo-run-app1-support-triage",
+  "schema_version": "iapkt.v1",
+  "signatures": [],
+  "source_of_truth": "InferenceAtlas",
+  "stage": "packet_generated",
+  "verdict_class": "Do not approve production tool access yet."
+}

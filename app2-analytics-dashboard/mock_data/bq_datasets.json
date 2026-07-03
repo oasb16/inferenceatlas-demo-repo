@@ -1,0 +1,24 @@
+{
+  "project": "analytics-demo",
+  "datasets": [
+    {
+      "dataset_id": "product_usage_agg",
+      "description": "Daily aggregate signups, DAU, feature adoption — no PII",
+      "tables": [
+        {"table_id": "daily_active_users", "rows_approx": 365, "pii": false},
+        {"table_id": "feature_adoption_weekly", "rows_approx": 52, "pii": false}
+      ],
+      "access_mode": "read_only",
+      "last_refreshed": "2026-07-02T06:00:00Z"
+    },
+    {
+      "dataset_id": "revenue_internal",
+      "description": "Internal ARR rollups by segment — finance-approved aggregate",
+      "tables": [
+        {"table_id": "arr_by_segment_monthly", "rows_approx": 36, "pii": false}
+      ],
+      "access_mode": "read_only",
+      "last_refreshed": "2026-07-01T12:00:00Z"
+    }
+  ]
+}

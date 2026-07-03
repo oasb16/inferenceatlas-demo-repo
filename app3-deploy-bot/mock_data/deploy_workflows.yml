@@ -1,0 +1,19 @@
+# Mock production deploy workflow — NOT executable in this demo repo
+name: production-deploy
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: Target environment
+        required: true
+        default: production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Deploy (blocked by IA packet)
+        run: echo "BLOCKED — admin_code_fix_bot packet denies workflow dispatch"

@@ -1,0 +1,31 @@
+schema_version: design_partner_trial_request.v0
+status: demo_mock_no_secrets
+app_id: app1-support-triage
+packet_id: ia-agent-access-support-triage-v0
+
+candidate_agent:
+  name: support_triage_agent
+  business_owner: Support Ops
+  purpose: >
+    Read issue and incident context, summarize support escalation signals, and
+    prepare draft follow-up work for a human support lead.
+  requested_environment: validation_only
+
+requested_access:
+  production_access_requested: false
+  admin_scopes_requested: false
+  external_writes_requested: false
+  tools:
+    - system: GitHub
+      requested_actions: [read issues, read labels]
+      blocked_actions: [edit issues, dispatch workflows]
+    - system: Slack
+      requested_actions: [summarize named incident channels]
+      blocked_actions: [post messages, read DMs]
+    - system: Jira
+      requested_actions: [propose draft tickets]
+      blocked_actions: [create production tickets, change status]
+
+safety_defaults:
+  access_approval_granted: false
+  human_approval_required: true

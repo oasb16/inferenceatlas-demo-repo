@@ -1,0 +1,28 @@
+schema_version: design_partner_trial_request.v0
+status: demo_mock_no_secrets
+app_id: app2-analytics-dashboard
+packet_id: ia-agent-access-read-only-analytics-v0
+
+candidate_agent:
+  name: read_only_analytics_agent
+  business_owner: Data / Analytics
+  purpose: >
+    Read aggregate product usage tables, inspect saved dashboards, and summarize
+    internal business metrics without export or mutation.
+  requested_environment: validation_only
+
+requested_access:
+  production_access_requested: false
+  admin_scopes_requested: false
+  external_writes_requested: false
+  tools:
+    - system: BigQuery
+      requested_actions: [read aggregate tables, run read-only queries]
+      blocked_actions: [export rows, write tables, delete data]
+    - system: Looker
+      requested_actions: [read dashboards, read explores]
+      blocked_actions: [edit dashboards, schedule deliveries, share externally]
+
+safety_defaults:
+  access_approval_granted: false
+  human_approval_required: true

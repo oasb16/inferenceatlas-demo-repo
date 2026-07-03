@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-07-02T18:00:00Z",
+  "repo": "oasb16/inferenceatlas-demo-repo",
+  "packets": [
+    "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-support-triage-v0.iapkt",
+    "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-read-only-analytics-v0.iapkt",
+    "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-admin-code-fix-v0.iapkt"
+  ]
+}

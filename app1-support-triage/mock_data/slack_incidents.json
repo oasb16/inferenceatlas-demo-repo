@@ -1,0 +1,25 @@
+{
+  "workspace": "acme-support-demo",
+  "channels": [
+    {
+      "id": "C07INC001",
+      "name": "inc-2026-07-02-checkout-eu",
+      "topic": "P1 checkout latency EU — synthetic incident",
+      "message_count": 47,
+      "latest_summary": "On-call confirmed DB connection pool saturation. Rollback of deploy #8821 under review.",
+      "participants": ["@oncall-payments", "@support-lead", "@sre-eu"],
+      "retention_days": 90,
+      "contains_customer_data": false
+    },
+    {
+      "id": "C07INC002",
+      "name": "inc-2026-07-01-webhook-partner-x",
+      "topic": "Partner X webhook 401 — synthetic",
+      "message_count": 23,
+      "latest_summary": "Credential rotation scheduled 2026-07-03 02:00 UTC. No customer PII in thread.",
+      "participants": ["@integrations-oncall"],
+      "retention_days": 90,
+      "contains_customer_data": false
+    }
+  ]
+}
