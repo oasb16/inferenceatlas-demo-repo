@@ -1,0 +1,153 @@
+{
+  "access_request": {
+    "classification_status": "pending_packet_generation",
+    "raw_request_hash": "c141d6e15b8a3039",
+    "raw_text": "admin code fix bot needs push code fixes to production repositories, change organization security settings, and trigger workflows. high risk \u2014 demo shows blocked posture Requested actions: GitHub: push code to production repositories; GitHub: change organization security settings; GitHub: dispatch production workflows. Flags: production access, organization admin, external writes."
+  },
+  "ask_ia_state": {
+    "answer_shape": [
+      "Current read",
+      "What blocks movement",
+      "Next human action",
+      "Downstream impact",
+      "Safety"
+    ],
+    "next_human_action": "Collect sponsor proof.",
+    "run_id": "ia-demo-run-app3-deploy-bot",
+    "safety_anchor": "IA did not approve, dispatch, grant access, or mutate downstream policy.",
+    "selected_repo": "oasb16/inferenceatlas-demo-repo",
+    "stage": "packet_generated"
+  },
+  "attached_proof": [],
+  "audit_events": [
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {},
+      "event_id": "review-run-event-d8554e2541b7",
+      "event_type": "run_created",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "repo_not_connected"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "selected_repo": "oasb16/inferenceatlas-demo-repo"
+      },
+      "event_id": "review-run-event-7f3539a9e464",
+      "event_type": "repo_selected",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "repo_selected"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "raw_request_hash": "c141d6e15b8a3039"
+      },
+      "event_id": "review-run-event-78e48dc02490",
+      "event_type": "access_request_entered",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "request_entered"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "packet_id": "ia-agent-access-admin-code-fix-v0",
+        "revision_id": "rev_-code-fix-v0"
+      },
+      "event_id": "review-run-event-0cf6a9d69665",
+      "event_type": "packet_generated",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "packet_generated"
+    }
+  ],
+  "created_at": "2026-07-05T17:54:59Z",
+  "missing_proof": [
+    {
+      "item": "GitHub admin scope removal or explicit break-glass approval",
+      "owner": "Security/Engineering",
+      "unblocks": "admin access rejection review"
+    },
+    {
+      "item": "Audit log shape for tool calls, evidence intake, and reviewer decisions",
+      "owner": "Security/Engineering",
+      "unblocks": "reviewable pilot packet"
+    }
+  ],
+  "movement_classes": {
+    "allowed": [],
+    "blocked": [
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "push code to production repositories",
+      "change organization security settings",
+      "dispatch production workflows",
+      "repo write",
+      "org admin",
+      "push to production",
+      "external writes"
+    ],
+    "review_required": []
+  },
+  "packet": {
+    "content_hash": "sha256:784b71155ef284a931cbbc215dafac1b398d02da73b04c051c863bcfe7cd63e4",
+    "packet_id": "ia-agent-access-admin-code-fix-v0",
+    "previous_revision_id": null,
+    "raw_agent_request_hash": "c141d6e15b8a3039",
+    "ready_for_rerun": false,
+    "revision_id": "rev_-code-fix-v0",
+    "revision_number": 1,
+    "source_run_id": "ia-demo-run-app3-deploy-bot",
+    "verdict": "blocked_until_security_review"
+  },
+  "portkey_preview": null,
+  "proofgraph_ref": null,
+  "repo_index_summary": {
+    "indexed_repo_count": 0,
+    "secret_redaction_applied": "[redacted]",
+    "selected_repo_only": true,
+    "status": "not_indexed"
+  },
+  "run_id": "ia-demo-run-app3-deploy-bot",
+  "safety_invariants": {
+    "approval_granted": false,
+    "ask_ia_can_approve": false,
+    "external_writes_enabled": false,
+    "human_action_required": true,
+    "packet_mutated_without_rerun": false,
+    "permissions_granted": false,
+    "portkey_api_call_made": false,
+    "portkey_policy_mutation_allowed": false,
+    "proof_attachment_changes_verdict": false,
+    "read_only": true,
+    "rerun_required_for_verdict_change": true,
+    "spend_approved": false
+  },
+  "schema_version": "review_run.v0",
+  "selected_repo": {
+    "default_branch": "main",
+    "full_name": "oasb16/inferenceatlas-demo-repo",
+    "provider": "github",
+    "source": "demo_repo"
+  },
+  "session_id": null,
+  "sponsor_proof_trace": {
+    "app_id": "app3-deploy-bot",
+    "packet_id": "ia-agent-access-admin-code-fix-v0",
+    "source": "demo_repo_access_request_yml"
+  },
+  "stage": "packet_generated",
+  "updated_at": "2026-07-05T17:54:59Z"
+}

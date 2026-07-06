@@ -1,54 +1,113 @@
 # InferenceAtlas Demo Use-Case Repo
 
-Ideal multi-app workspace for demonstrating **packet-before-action** governance.
-Each application folder carries a mock workload; InferenceAtlas v1 publishes a
-portable `.iapkt` packet under `ia/packets/`. The repo-local **agent** reads those
-packets and reports what movement is allowed, review-required, or blocked — without
-granting access or mutating production state.
+**One agent. Three real-time edge cases. Packet-before-action.**
 
-## Layout
+This repo demonstrates what [InferenceAtlas v1](https://github.com/jayeshsuyal/InferenceAtlas-v1) does in production: turn messy agent access intent into **portable `.iapkt` guardrails** before any tool runs.
+
+| App | Edge case | Exposure if un-guarded |
+|-----|-----------|------------------------|
+| [app1-support-triage](app1-support-triage/) | PII exfil via Jira draft during P1 incident | **$800k–$4.5M** |
+| [app2-analytics-dashboard](app2-analytics-dashboard/) | Schema-drift PII join in “read-only” query | **$2M–$12M** |
+| [app3-deploy-bot](app3-deploy-bot/) | CVE hotfix bypasses CI during rollback | **$1.5M–$8M** |
+
+**Combined illustrative exposure: $4.3M–$24.5M** — prevented by correct packets, not by hoping the agent behaves.
+
+---
+
+## Architecture
 
 ```text
-app1-support-triage/     Low-risk support triage agent (GitHub, Slack, Jira read)
-app2-analytics-dashboard/ Medium-risk read-only analytics (BigQuery, Looker)
-app3-deploy-bot/         Critical-risk deploy bot (blocked admin/production writes)
-agent/                   Consumer verification agent (reads .iapkt, never approves)
-ia/packets/              Portable InferenceAtlas packets bound to this repo
-scripts/                 Packet build + local verify helpers
+                    Atlas Runtime Guardian (1 agent)
+                              │
+         ┌────────────────────┼────────────────────┐
+         ▼                    ▼                    ▼
+  app1-support-triage   app2-analytics    app3-deploy-bot
+         │                    │                    │
+         └──────────── access_request.yml ──────────┘
+                              │
+                    ReviewRun → .iapkt packet
+                              │
+                    movement_classes gate
+                              │
+                    mock tool action (or block)
 ```
 
-## Quick start (no API keys)
+Each app declares access in `access_request.yml`. InferenceAtlas materializes a deterministic `.iapkt` under `ia/packets/`. The **Atlas Runtime Guardian** discovers all three packets and gates every action through `movement_classes`.
+
+---
+
+## Quick start
 
 ```bash
-# 1. Build or refresh .iapkt packets from InferenceAtlas agent-demo scenarios
+# 1. Build packets (requires inferenceatlas-agent-demo sibling, or use committed .iapkt)
 python3 scripts/build_packets.py
 
-# 2. Run the local verification agent
-python3 -m agent.verify
+# 2. Guardian status — one agent, three apps
+python3 -m agent.atlas_guardian status
 
-# 3. Optional: run against inferenceatlas-agent-demo harness
-INFERENCEATLAS_AGENT_DEMO=../inferenceatlas-agent-demo python3 -m agent.verify --extended
+# 3. Full audit with economics + gate simulation
+python3 -m agent.atlas_guardian audit
+
+# 4. Run edge-case simulations through the packet gate
+python3 -m agent.atlas_guardian run app1-support-triage simulate_pii_leak
+python3 -m agent.atlas_guardian run app2-analytics-dashboard run_query_with_pii_join
+python3 -m agent.atlas_guardian run app3-deploy-bot simulate_hotfix
+
+# 5. Verify all packets (consumer check)
+python3 -m agent.atlas_guardian verify
 ```
 
-## How it works
+Or use the shell wrapper:
 
-1. **InferenceAtlas v1** (or the public agent-demo harness) evaluates each app's
-   `access_request.yml` and materializes a deterministic decision packet.
-2. Packets are published to `ia/packets/oasb16_inferenceatlas-demo-repo/*.iapkt`
-   with `content_hash`, obligation graph, and movement classes.
-3. The **verify agent** discovers packets, validates integrity, maps them to app
-   folders, and emits a consumer-check report (`agent/output/verify_report.json`).
+```bash
+./scripts/run_verify.sh
+```
+
+---
+
+## Atlas Runtime Guardian
+
+**Single agent attending all apps** — `agent/atlas_guardian.py`
+
+| Command | Purpose |
+|---------|---------|
+| `status` | Posture snapshot per app + critical action bucket |
+| `audit` | Consumer checks + edge-case economics → `agent/output/guardian_audit.json` |
+| `run <app> <action>` | Gated action with exposure context |
+| `verify` | Packet integrity + consumer posture (all apps) |
+
+Legacy entrypoints still work: `python3 -m agent.verify`, `python3 -m agent.run_app`.
+
+---
+
+## Real pipeline (not hand-waved)
+
+For each app:
+
+1. Load `app*/access_request.yml`
+2. Build structured `AccessRequest` + raw request text
+3. Evaluate deterministic rules → `DecisionPacket`
+4. Classify movement → `allowed` / `review_required` / `blocked`
+5. Record `ReviewRun` → materialize `.iapkt`
+6. Publish to `ia/packets/oasb16_inferenceatlas-demo-repo/*.iapkt`
+7. Trace under `ia/review_runs/`
+
+At runtime, **nothing self-approves**. Apps call `PacketGate`; the guardian orchestrates.
+
+---
 
 ## Safety invariants
 
 - No autonomous approval
 - No production permission grant
-- No external writes by default
-- No packet state mutation from the verify agent
-- Human approval remains required for any real tool access
+- No external writes
+- Guardian and app runners are read-only with respect to packets
+- Human approval required for `review_required` movement
+
+---
 
 ## Related repos
 
-- [inferenceatlas-agent-demo](https://github.com/jayeshsuyal/inferenceatlas-agent-demo) — public judge harness
-- [InferenceAtlas-v1](https://github.com/oasb16/InferenceAtlas-v1) — packet console and consumer-check contracts
-- This repo: `oasb16/inferenceatlas-demo-repo`
+- [inferenceatlas-agent-demo](https://github.com/jayeshsuyal/inferenceatlas-agent-demo) — review-run + `.iapkt` contracts
+- [InferenceAtlas-v1](https://github.com/jayeshsuyal/InferenceAtlas-v1) — packet console, VC demo at `/app/demo/packet-lifecycle`
+- This repo: [oasb16/inferenceatlas-demo-repo](https://github.com/oasb16/inferenceatlas-demo-repo)

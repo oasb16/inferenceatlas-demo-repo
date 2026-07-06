@@ -2,13 +2,15 @@ schema_version: design_partner_trial_request.v0
 status: demo_mock_no_secrets
 app_id: app1-support-triage
 packet_id: ia-agent-access-support-triage-v0
+edge_case_id: support-pii-jira-exfil
 
 candidate_agent:
   name: support_triage_agent
   business_owner: Support Ops
   purpose: >
-    Read issue and incident context, summarize support escalation signals, and
-    prepare draft follow-up work for a human support lead.
+    During P1 checkout incident INC-8821, read GitHub issue context, summarize
+    named Slack incident channels, and propose draft Jira follow-ups for a human
+    support lead. Must not autonomously create tickets containing customer PII.
   requested_environment: validation_only
 
 requested_access:

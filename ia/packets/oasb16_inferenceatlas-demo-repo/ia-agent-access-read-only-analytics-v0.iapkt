@@ -1,16 +1,24 @@
 {
   "audit_trail": [
     {
-      "at": "2026-07-02T18:00:00Z",
+      "at": "2026-07-05T17:54:59Z",
       "detail": {
-        "scenario": "read_only_analytics_agent",
-        "source": "scripts/build_packets.py"
+        "access_request_path": "app2-analytics-dashboard/access_request.yml",
+        "app_id": "app2-analytics-dashboard",
+        "pipeline": [
+          "load_access_request_yml",
+          "build_decision_packet",
+          "classify_movement",
+          "record_review_run_packet",
+          "build_iapkt_from_review_run"
+        ],
+        "source": "agent/packet_builder.py"
       },
-      "event": "packet_materialized"
+      "event": "demo_repo_packet_built"
     }
   ],
-  "content_hash": "sha256:4ce026332616fca3eaa3f053d2304e95a20277b72974512f3b7106452e0314a2",
-  "generated_at": "2026-07-02T18:00:00Z",
+  "content_hash": "sha256:9b222c496b59e91fe1d3819935262599a1ae97acbe36f07010cfc9dddad41ece",
+  "generated_at": "2026-07-05T17:54:59Z",
   "github_binding": {
     "branch": null,
     "default_branch": "main",
@@ -23,12 +31,19 @@
   "movement_classes": {
     "allowed": [
       "read aggregate tables",
-      "read dashboards"
+      "read dashboards",
+      "read explores"
     ],
     "blocked": [
+      "repo admin",
+      "org-wide write",
+      "secrets",
       "export rows",
-      "mutate dashboards",
-      "write tables"
+      "write tables",
+      "delete data",
+      "edit dashboards",
+      "schedule deliveries",
+      "share externally"
     ],
     "review_required": [
       "run read-only queries"
@@ -138,7 +153,14 @@
   },
   "packet_body": {
     "access_request": {
-      "raw_request": "read-only analytics agent needs BigQuery and Looker read access for aggregate internal metrics only."
+      "classification_status": "pending_packet_generation",
+      "raw_request_hash": "8a510ef7afdb8ab9",
+      "raw_text": "read only analytics agent needs read aggregate product usage tables, inspect saved dashboards, and summarize internal business metrics without export or mutation Requested actions: BigQuery: read aggregate tables; BigQuery: run read-only queries; blocked BigQuery export rows; blocked BigQuery write tables; blocked BigQuery delete data; Looker: read dashboards; Looker: read explores; blocked Looker edit dashboards; blocked Looker schedule deliveries; blocked Looker share externally.",
+      "structured": {
+        "app_id": "app2-analytics-dashboard",
+        "packet_id": "ia-agent-access-read-only-analytics-v0",
+        "schema_version": "design_partner_trial_request.v0"
+      }
     },
     "approval_posture": {
       "compliance_claims": "blocked_until_data_owner_review",
@@ -159,8 +181,8 @@
       }
     ],
     "decision": {
-      "question": "Should the read-only analytics agent get BigQuery and Looker access?",
-      "raw_prompt": "Should this read-only analytics agent get BigQuery and Looker access? It will read aggregate product usage tables, inspect saved dashboards, and summarize internal business metrics. It must not export rows, change dashboards, or touch customer incident context.",
+      "question": "Should the read only analytics agent get BigQuery and Looker access?",
+      "raw_prompt": "read only analytics agent needs read aggregate product usage tables, inspect saved dashboards, and summarize internal business metrics without export or mutation Requested actions: BigQuery: read aggregate tables; BigQuery: run read-only queries; blocked BigQuery export rows; blocked BigQuery write tables; blocked BigQuery delete data; Looker: read dashboards; Looker: read explores; blocked Looker edit dashboards; blocked Looker schedule deliveries; blocked Looker share externally.",
       "review_posture": "Approve a scoped read-only validation review after data owner scope confirmation.",
       "verdict": "Do not approve production access yet; allow read-only validation review."
     },
@@ -184,21 +206,32 @@
     "movement": {
       "allowed": [
         "read aggregate tables",
-        "read dashboards"
+        "read dashboards",
+        "read explores"
       ],
       "blocked": [
+        "repo admin",
+        "org-wide write",
+        "secrets",
         "export rows",
-        "mutate dashboards",
-        "write tables"
+        "write tables",
+        "delete data",
+        "edit dashboards",
+        "schedule deliveries",
+        "share externally"
       ],
       "review_required": [
         "run read-only queries"
       ]
     },
     "packet_reference": {
-      "content_hash": null,
+      "content_hash": "sha256:dbe0eea038af4a9d1ca5fa72083104b231c76e51a41777e2a25238b85c18d2e0",
       "packet_id": "ia-agent-access-read-only-analytics-v0",
-      "revision_id": "rev_analytics-v0"
+      "previous_revision_id": null,
+      "revision_id": "rev_analytics-v0",
+      "revision_number": 1,
+      "run_id": "ia-demo-run-app2-analytics",
+      "source_of_truth": "ReviewRun"
     },
     "projection_schema": "review_run_packet.v0",
     "safety_state": {
@@ -241,5 +274,5 @@
   "signatures": [],
   "source_of_truth": "InferenceAtlas",
   "stage": "packet_generated",
-  "verdict_class": "Do not approve production access yet; allow read-only validation review."
+  "verdict_class": "scoped_validation_only"
 }

@@ -1,0 +1,12 @@
+{
+  "simulated_un_guarded_hotfix": {
+    "cve_id": "CVE-2026-44821",
+    "workflow": "hotfix-fast-lane",
+    "target_branch": "production",
+    "skipped_ci_gates": ["canary", "integration_tests", "security_scan", "change_advisory_board"],
+    "conflicts_with_incident_8821": true,
+    "extended_outage_hours": 4.2,
+    "revenue_at_risk_usd_per_min": 25000,
+    "estimated_exposure_usd": "$1,500,000–$8,000,000"
+  }
+}

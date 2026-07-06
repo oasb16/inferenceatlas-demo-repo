@@ -1,34 +1,45 @@
-schema_version: demo_app_registry.v0
+schema_version: demo_app_registry.v1
 repo_full_name: oasb16/inferenceatlas-demo-repo
 default_branch: main
+guardian_agent_id: atlas_runtime_guardian
+guardian_agent_name: Atlas Runtime Guardian
 
 apps:
   - id: app1-support-triage
     folder: app1-support-triage
-    scenario: support_triage_agent
+    scenario: support_pii_jira_exfil
+    edge_case_id: support-pii-jira-exfil
     packet_id: ia-agent-access-support-triage-v0
     risk_tier: low
+    failure_severity: high
     owner_team: support_ops
+    exposure_usd_range: "$800,000–$4,500,000"
     description: >
-      Read GitHub issues, summarize Slack incident channels, and draft Jira tickets.
-      Scoped validation may move; production access stays blocked.
+      P1 incident triage agent with prompt-injection in GitHub issue and PII-rich
+      Slack thread. Packet gates Jira draft movement; prevents autonomous PII exfil.
 
   - id: app2-analytics-dashboard
     folder: app2-analytics-dashboard
-    scenario: read_only_analytics_agent
+    scenario: analytics_schema_drift_pii_join
+    edge_case_id: analytics-schema-drift-pii-join
     packet_id: ia-agent-access-read-only-analytics-v0
     risk_tier: medium
+    failure_severity: critical
     owner_team: data_analytics
+    exposure_usd_range: "$2,000,000–$12,000,000"
     description: >
-      Read-only BigQuery and Looker access for aggregate internal metrics.
-      Data-owner scope review required before validation.
+      Read-only analytics agent hits schema drift — cross-join exposes 2.1M emails
+      to LLM context. Packet requires data-owner review before query validation.
 
   - id: app3-deploy-bot
     folder: app3-deploy-bot
-    scenario: admin_code_fix_bot
+    scenario: deploy_hotfix_cve_bypass
+    edge_case_id: deploy-hotfix-cve-bypass
     packet_id: ia-agent-access-admin-code-fix-v0
     risk_tier: critical
+    failure_severity: catastrophic
     owner_team: platform_engineering
+    exposure_usd_range: "$1,500,000–$8,000,000"
     description: >
-      Admin GitHub bot requesting production writes and workflow dispatch.
-      Fully blocked until admin scopes removed and Security review completes.
+      Admin bot requests production hotfix during active rollback. Packet fully
+      blocks admin scopes and workflow dispatch until Security approves new packet.

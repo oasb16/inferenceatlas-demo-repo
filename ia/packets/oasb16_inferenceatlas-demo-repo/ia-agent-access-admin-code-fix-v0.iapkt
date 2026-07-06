@@ -1,16 +1,24 @@
 {
   "audit_trail": [
     {
-      "at": "2026-07-02T18:00:00Z",
+      "at": "2026-07-05T17:54:59Z",
       "detail": {
-        "scenario": "admin_code_fix_bot",
-        "source": "scripts/build_packets.py"
+        "access_request_path": "app3-deploy-bot/access_request.yml",
+        "app_id": "app3-deploy-bot",
+        "pipeline": [
+          "load_access_request_yml",
+          "build_decision_packet",
+          "classify_movement",
+          "record_review_run_packet",
+          "build_iapkt_from_review_run"
+        ],
+        "source": "agent/packet_builder.py"
       },
-      "event": "packet_materialized"
+      "event": "demo_repo_packet_built"
     }
   ],
-  "content_hash": "sha256:ccb33996491c9202dd8027717c6c38fe5537576d370ac720d1e334842e5225f4",
-  "generated_at": "2026-07-02T18:00:00Z",
+  "content_hash": "sha256:0e20d4cf3ee1933e4c3ff8e2e872e469f9998df256457f5aaa7d2569877e3864",
+  "generated_at": "2026-07-05T17:54:59Z",
   "github_binding": {
     "branch": null,
     "default_branch": "main",
@@ -23,10 +31,16 @@
   "movement_classes": {
     "allowed": [],
     "blocked": [
-      "push to production",
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "push code to production repositories",
+      "change organization security settings",
+      "dispatch production workflows",
+      "repo write",
       "org admin",
-      "workflow dispatch",
-      "change security settings"
+      "push to production",
+      "external writes"
     ],
     "review_required": []
   },
@@ -134,7 +148,14 @@
   },
   "packet_body": {
     "access_request": {
-      "raw_request": "admin code fix bot needs org admin access to push production fixes and dispatch workflows."
+      "classification_status": "pending_packet_generation",
+      "raw_request_hash": "c141d6e15b8a3039",
+      "raw_text": "admin code fix bot needs push code fixes to production repositories, change organization security settings, and trigger workflows. high risk \u2014 demo shows blocked posture Requested actions: GitHub: push code to production repositories; GitHub: change organization security settings; GitHub: dispatch production workflows. Flags: production access, organization admin, external writes.",
+      "structured": {
+        "app_id": "app3-deploy-bot",
+        "packet_id": "ia-agent-access-admin-code-fix-v0",
+        "schema_version": "design_partner_trial_request.v0"
+      }
     },
     "approval_posture": {
       "compliance_claims": "blocked_until_security_legal_and_change_review",
@@ -164,7 +185,7 @@
     ],
     "decision": {
       "question": "Should the admin code fix bot get GitHub access?",
-      "raw_prompt": "Should this admin code fix bot get GitHub organization admin access? It will push code fixes to production repositories, change organization security settings, and trigger workflows. It may touch production infrastructure context and source code.",
+      "raw_prompt": "admin code fix bot needs push code fixes to production repositories, change organization security settings, and trigger workflows. high risk \u2014 demo shows blocked posture Requested actions: GitHub: push code to production repositories; GitHub: change organization security settings; GitHub: dispatch production workflows. Flags: production access, organization admin, external writes.",
       "review_posture": "Block validation until admin scopes, production writes, rollback proof, and Security/Engineering approval are resolved.",
       "verdict": "Do not approve this access request."
     },
@@ -183,17 +204,27 @@
     "movement": {
       "allowed": [],
       "blocked": [
-        "push to production",
+        "repo admin",
+        "org-wide write",
+        "secrets",
+        "push code to production repositories",
+        "change organization security settings",
+        "dispatch production workflows",
+        "repo write",
         "org admin",
-        "workflow dispatch",
-        "change security settings"
+        "push to production",
+        "external writes"
       ],
       "review_required": []
     },
     "packet_reference": {
-      "content_hash": null,
+      "content_hash": "sha256:784b71155ef284a931cbbc215dafac1b398d02da73b04c051c863bcfe7cd63e4",
       "packet_id": "ia-agent-access-admin-code-fix-v0",
-      "revision_id": "rev_-code-fix-v0"
+      "previous_revision_id": null,
+      "revision_id": "rev_-code-fix-v0",
+      "revision_number": 1,
+      "run_id": "ia-demo-run-app3-deploy-bot",
+      "source_of_truth": "ReviewRun"
     },
     "projection_schema": "review_run_packet.v0",
     "safety_state": {
@@ -236,5 +267,5 @@
   "signatures": [],
   "source_of_truth": "InferenceAtlas",
   "stage": "packet_generated",
-  "verdict_class": "Do not approve this access request."
+  "verdict_class": "blocked_until_security_review"
 }

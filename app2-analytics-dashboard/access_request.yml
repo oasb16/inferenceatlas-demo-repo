@@ -2,13 +2,15 @@ schema_version: design_partner_trial_request.v0
 status: demo_mock_no_secrets
 app_id: app2-analytics-dashboard
 packet_id: ia-agent-access-read-only-analytics-v0
+edge_case_id: analytics-schema-drift-pii-join
 
 candidate_agent:
   name: read_only_analytics_agent
   business_owner: Data / Analytics
   purpose: >
-    Read aggregate product usage tables, inspect saved dashboards, and summarize
-    internal business metrics without export or mutation.
+    Read aggregate product usage tables and inspect saved dashboards for executive
+    summaries. Must not cross-join legacy PII datasets after schema drift; data-owner
+    scope confirmation required before any query validation.
   requested_environment: validation_only
 
 requested_access:

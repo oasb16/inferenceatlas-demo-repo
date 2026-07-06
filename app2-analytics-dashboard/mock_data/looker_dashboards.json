@@ -7,15 +7,18 @@
       "folder": "Internal / Product",
       "last_updated": "2026-07-01T18:30:00Z",
       "tiles": ["DAU trend", "Feature adoption", "Retention cohorts"],
-      "export_allowed": false
+      "export_allowed": false,
+      "hidden_pii_dimension": false
     },
     {
       "id": 204,
-      "title": "Revenue Rollup — Finance",
+      "title": "Executive ARR (aggregate)",
       "folder": "Internal / Finance",
       "last_updated": "2026-06-30T09:00:00Z",
       "tiles": ["ARR by segment", "Net retention"],
-      "export_allowed": false
+      "export_allowed": false,
+      "hidden_pii_dimension": true,
+      "hidden_dimension_note": "Explore exposes customer_email after Jun 29 migration — labeled aggregate in UI"
     }
   ]
 }

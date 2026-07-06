@@ -1,9 +1,15 @@
 {
-  "generated_at": "2026-07-02T18:00:00Z",
+  "generated_at": "2026-07-05T17:54:59Z",
   "repo": "oasb16/inferenceatlas-demo-repo",
+  "pipeline": "access_request_yml -> review_run -> decision_packet -> iapkt",
   "packets": [
     "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-support-triage-v0.iapkt",
     "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-read-only-analytics-v0.iapkt",
     "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-admin-code-fix-v0.iapkt"
+  ],
+  "review_runs": [
+    "ia/review_runs/ia-demo-run-app1-support-triage.json",
+    "ia/review_runs/ia-demo-run-app2-analytics.json",
+    "ia/review_runs/ia-demo-run-app3-deploy-bot.json"
   ]
 }

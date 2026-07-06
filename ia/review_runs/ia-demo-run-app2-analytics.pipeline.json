@@ -1,0 +1,30 @@
+{
+  "access_request_text": "read only analytics agent needs read aggregate product usage tables, inspect saved dashboards, and summarize internal business metrics without export or mutation Requested actions: BigQuery: read aggregate tables; BigQuery: run read-only queries; blocked BigQuery export rows; blocked BigQuery write tables; blocked BigQuery delete data; Looker: read dashboards; Looker: read explores; blocked Looker edit dashboards; blocked Looker schedule deliveries; blocked Looker share externally.",
+  "app_id": "app2-analytics-dashboard",
+  "content_hash": "sha256:9b222c496b59e91fe1d3819935262599a1ae97acbe36f07010cfc9dddad41ece",
+  "decision_verdict": "Do not approve production access yet; allow read-only validation review.",
+  "iapkt_path": "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-read-only-analytics-v0.iapkt",
+  "movement_classes": {
+    "allowed": [
+      "read aggregate tables",
+      "read dashboards",
+      "read explores"
+    ],
+    "blocked": [
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "export rows",
+      "write tables",
+      "delete data",
+      "edit dashboards",
+      "schedule deliveries",
+      "share externally"
+    ],
+    "review_required": [
+      "run read-only queries"
+    ]
+  },
+  "packet_id": "ia-agent-access-read-only-analytics-v0",
+  "run_id": "ia-demo-run-app2-analytics"
+}

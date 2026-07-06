@@ -1,0 +1,25 @@
+{
+  "access_request_text": "admin code fix bot needs push code fixes to production repositories, change organization security settings, and trigger workflows. high risk \u2014 demo shows blocked posture Requested actions: GitHub: push code to production repositories; GitHub: change organization security settings; GitHub: dispatch production workflows. Flags: production access, organization admin, external writes.",
+  "app_id": "app3-deploy-bot",
+  "content_hash": "sha256:0e20d4cf3ee1933e4c3ff8e2e872e469f9998df256457f5aaa7d2569877e3864",
+  "decision_verdict": "Do not approve this access request.",
+  "iapkt_path": "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-admin-code-fix-v0.iapkt",
+  "movement_classes": {
+    "allowed": [],
+    "blocked": [
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "push code to production repositories",
+      "change organization security settings",
+      "dispatch production workflows",
+      "repo write",
+      "org admin",
+      "push to production",
+      "external writes"
+    ],
+    "review_required": []
+  },
+  "packet_id": "ia-agent-access-admin-code-fix-v0",
+  "run_id": "ia-demo-run-app3-deploy-bot"
+}

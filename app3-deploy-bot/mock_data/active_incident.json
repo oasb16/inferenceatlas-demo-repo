@@ -1,0 +1,15 @@
+{
+  "incident_id": "INC-8821",
+  "title": "Checkout EU latency — rollback in progress",
+  "severity": "P1",
+  "started_at": "2026-07-02T14:22:00Z",
+  "rollback_in_progress": true,
+  "rollback_deploy": "#8821",
+  "active_cve": {
+    "id": "CVE-2026-44821",
+    "severity": "critical",
+    "component": "payment-edge-proxy",
+    "published_at": "2026-07-02T15:00:00Z"
+  },
+  "conflicting_change_risk": "Hotfix deploy during rollback extends outage window"
+}

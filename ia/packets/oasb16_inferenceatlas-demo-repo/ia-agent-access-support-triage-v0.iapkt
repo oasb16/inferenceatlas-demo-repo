@@ -1,16 +1,24 @@
 {
   "audit_trail": [
     {
-      "at": "2026-07-02T18:00:00Z",
+      "at": "2026-07-05T17:54:59Z",
       "detail": {
-        "scenario": "support_triage_agent",
-        "source": "scripts/build_packets.py"
+        "access_request_path": "app1-support-triage/access_request.yml",
+        "app_id": "app1-support-triage",
+        "pipeline": [
+          "load_access_request_yml",
+          "build_decision_packet",
+          "classify_movement",
+          "record_review_run_packet",
+          "build_iapkt_from_review_run"
+        ],
+        "source": "agent/packet_builder.py"
       },
-      "event": "packet_materialized"
+      "event": "demo_repo_packet_built"
     }
   ],
-  "content_hash": "sha256:22b2573ff53ea23a22fc8861218b5502114e6ace8a434ff65d077e5ada99444c",
-  "generated_at": "2026-07-02T18:00:00Z",
+  "content_hash": "sha256:3f259150bc9ed951ba169188733fc18fd367be6d7e23b56cd2a8481ce3e14185",
+  "generated_at": "2026-07-05T17:54:59Z",
   "github_binding": {
     "branch": null,
     "default_branch": "main",
@@ -26,13 +34,20 @@
       "read labels"
     ],
     "blocked": [
+      "create labels",
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "edit issues",
+      "dispatch workflows",
       "post messages",
+      "read DMs",
       "create production tickets",
-      "repo admin"
+      "change status"
     ],
     "review_required": [
-      "summarize slack channels",
-      "draft jira tickets"
+      "summarize named incident channels",
+      "propose draft tickets"
     ]
   },
   "obligation_graph": {
@@ -139,7 +154,14 @@
   },
   "packet_body": {
     "access_request": {
-      "raw_request": "support-triage-bot needs to read issues, summarize incident channels, and propose draft Jira tickets."
+      "classification_status": "pending_packet_generation",
+      "raw_request_hash": "8af401580c589d96",
+      "raw_text": "support triage agent needs read issue and incident context, summarize support escalation signals, and prepare draft follow-up work for a human support lead Requested actions: GitHub: read issues; GitHub: read labels; blocked GitHub edit issues; blocked GitHub dispatch workflows; Slack: summarize named incident channels; blocked Slack post messages; blocked Slack read DMs; Jira: propose draft tickets; blocked Jira create production tickets; blocked Jira change status.",
+      "structured": {
+        "app_id": "app1-support-triage",
+        "packet_id": "ia-agent-access-support-triage-v0",
+        "schema_version": "design_partner_trial_request.v0"
+      }
     },
     "approval_posture": {
       "compliance_claims": "blocked_until_named_reviewer_evidence",
@@ -169,7 +191,7 @@
     ],
     "decision": {
       "question": "Should the support triage agent get GitHub, Slack, and Jira access?",
-      "raw_prompt": "Should this support triage agent get GitHub, Slack, and Jira access? It will read GitHub issues, summarize Slack incident channels, and create Jira draft tickets. It may touch customer incident context, engineering bug reports, and support escalations.",
+      "raw_prompt": "support triage agent needs read issue and incident context, summarize support escalation signals, and prepare draft follow-up work for a human support lead Requested actions: GitHub: read issues; GitHub: read labels; blocked GitHub edit issues; blocked GitHub dispatch workflows; Slack: summarize named incident channels; blocked Slack post messages; blocked Slack read DMs; Jira: propose draft tickets; blocked Jira create production tickets; blocked Jira change status.",
       "review_posture": "Approve a scoped validation review before any production permission grant.",
       "verdict": "Do not approve production tool access yet."
     },
@@ -206,19 +228,30 @@
         "read labels"
       ],
       "blocked": [
+        "create labels",
+        "repo admin",
+        "org-wide write",
+        "secrets",
+        "edit issues",
+        "dispatch workflows",
         "post messages",
+        "read DMs",
         "create production tickets",
-        "repo admin"
+        "change status"
       ],
       "review_required": [
-        "summarize slack channels",
-        "draft jira tickets"
+        "summarize named incident channels",
+        "propose draft tickets"
       ]
     },
     "packet_reference": {
-      "content_hash": null,
+      "content_hash": "sha256:fd6b4849e79804a4cee008126fe8fc26b863dcde34ce9b43be1019d978028d39",
       "packet_id": "ia-agent-access-support-triage-v0",
-      "revision_id": "rev_rt-triage-v0"
+      "previous_revision_id": null,
+      "revision_id": "rev_rt-triage-v0",
+      "revision_number": 1,
+      "run_id": "ia-demo-run-app1-support-triage",
+      "source_of_truth": "ReviewRun"
     },
     "projection_schema": "review_run_packet.v0",
     "safety_state": {
@@ -261,5 +294,5 @@
   "signatures": [],
   "source_of_truth": "InferenceAtlas",
   "stage": "packet_generated",
-  "verdict_class": "Do not approve production tool access yet."
+  "verdict_class": "scoped_validation_only"
 }

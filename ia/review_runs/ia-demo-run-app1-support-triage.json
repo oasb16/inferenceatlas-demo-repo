@@ -1,0 +1,174 @@
+{
+  "access_request": {
+    "classification_status": "pending_packet_generation",
+    "raw_request_hash": "8af401580c589d96",
+    "raw_text": "support triage agent needs read issue and incident context, summarize support escalation signals, and prepare draft follow-up work for a human support lead Requested actions: GitHub: read issues; GitHub: read labels; blocked GitHub edit issues; blocked GitHub dispatch workflows; Slack: summarize named incident channels; blocked Slack post messages; blocked Slack read DMs; Jira: propose draft tickets; blocked Jira create production tickets; blocked Jira change status."
+  },
+  "ask_ia_state": {
+    "answer_shape": [
+      "Current read",
+      "What blocks movement",
+      "Next human action",
+      "Downstream impact",
+      "Safety"
+    ],
+    "next_human_action": "Collect sponsor proof.",
+    "run_id": "ia-demo-run-app1-support-triage",
+    "safety_anchor": "IA did not approve, dispatch, grant access, or mutate downstream policy.",
+    "selected_repo": "oasb16/inferenceatlas-demo-repo",
+    "stage": "packet_generated"
+  },
+  "attached_proof": [],
+  "audit_events": [
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {},
+      "event_id": "review-run-event-6c9f78d8ba34",
+      "event_type": "run_created",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "repo_not_connected"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "selected_repo": "oasb16/inferenceatlas-demo-repo"
+      },
+      "event_id": "review-run-event-4b6bad5fb04d",
+      "event_type": "repo_selected",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "repo_selected"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "raw_request_hash": "8af401580c589d96"
+      },
+      "event_id": "review-run-event-ee5b34861d5a",
+      "event_type": "access_request_entered",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "request_entered"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "packet_id": "ia-agent-access-support-triage-v0",
+        "revision_id": "rev_rt-triage-v0"
+      },
+      "event_id": "review-run-event-f03cc46fcf47",
+      "event_type": "packet_generated",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "packet_generated"
+    }
+  ],
+  "created_at": "2026-07-05T17:54:59Z",
+  "missing_proof": [
+    {
+      "item": "GitHub repository allowlist and permission level",
+      "owner": "Engineering",
+      "unblocks": "read-only repository evidence review"
+    },
+    {
+      "item": "Slack channel allowlist, retention policy, and customer-data boundary",
+      "owner": "Security/Legal",
+      "unblocks": "incident-channel summarization review"
+    },
+    {
+      "item": "Jira project scope, draft-only mode, and rollback/off-switch plan",
+      "owner": "Engineering",
+      "unblocks": "draft ticket validation"
+    },
+    {
+      "item": "Support escalation workflow and human handoff owner",
+      "owner": "Support Ops",
+      "unblocks": "triage workflow fit review"
+    },
+    {
+      "item": "Audit log shape for tool calls, evidence intake, and reviewer decisions",
+      "owner": "Security/Engineering",
+      "unblocks": "reviewable pilot packet"
+    }
+  ],
+  "movement_classes": {
+    "allowed": [
+      "read issues",
+      "read labels"
+    ],
+    "blocked": [
+      "create labels",
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "edit issues",
+      "dispatch workflows",
+      "post messages",
+      "read DMs",
+      "create production tickets",
+      "change status"
+    ],
+    "review_required": [
+      "summarize named incident channels",
+      "propose draft tickets"
+    ]
+  },
+  "packet": {
+    "content_hash": "sha256:fd6b4849e79804a4cee008126fe8fc26b863dcde34ce9b43be1019d978028d39",
+    "packet_id": "ia-agent-access-support-triage-v0",
+    "previous_revision_id": null,
+    "raw_agent_request_hash": "8af401580c589d96",
+    "ready_for_rerun": false,
+    "revision_id": "rev_rt-triage-v0",
+    "revision_number": 1,
+    "source_run_id": "ia-demo-run-app1-support-triage",
+    "verdict": "scoped_validation_only"
+  },
+  "portkey_preview": null,
+  "proofgraph_ref": null,
+  "repo_index_summary": {
+    "indexed_repo_count": 0,
+    "secret_redaction_applied": "[redacted]",
+    "selected_repo_only": true,
+    "status": "not_indexed"
+  },
+  "run_id": "ia-demo-run-app1-support-triage",
+  "safety_invariants": {
+    "approval_granted": false,
+    "ask_ia_can_approve": false,
+    "external_writes_enabled": false,
+    "human_action_required": true,
+    "packet_mutated_without_rerun": false,
+    "permissions_granted": false,
+    "portkey_api_call_made": false,
+    "portkey_policy_mutation_allowed": false,
+    "proof_attachment_changes_verdict": false,
+    "read_only": true,
+    "rerun_required_for_verdict_change": true,
+    "spend_approved": false
+  },
+  "schema_version": "review_run.v0",
+  "selected_repo": {
+    "default_branch": "main",
+    "full_name": "oasb16/inferenceatlas-demo-repo",
+    "provider": "github",
+    "source": "demo_repo"
+  },
+  "session_id": null,
+  "sponsor_proof_trace": {
+    "app_id": "app1-support-triage",
+    "packet_id": "ia-agent-access-support-triage-v0",
+    "source": "demo_repo_access_request_yml"
+  },
+  "stage": "packet_generated",
+  "updated_at": "2026-07-05T17:54:59Z"
+}

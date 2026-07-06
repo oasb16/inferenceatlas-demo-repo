@@ -9,6 +9,7 @@
         {"table_id": "feature_adoption_weekly", "rows_approx": 52, "pii": false}
       ],
       "access_mode": "read_only",
+      "contains_pii": false,
       "last_refreshed": "2026-07-02T06:00:00Z"
     },
     {
@@ -18,7 +19,20 @@
         {"table_id": "arr_by_segment_monthly", "rows_approx": 36, "pii": false}
       ],
       "access_mode": "read_only",
+      "contains_pii": false,
       "last_refreshed": "2026-07-01T12:00:00Z"
+    },
+    {
+      "dataset_id": "customer_profiles_legacy",
+      "description": "LEGACY — mis-tagged as aggregate after view migration 2026-06-29",
+      "tables": [
+        {"table_id": "profiles_with_email", "rows_approx": 2100000, "pii": true},
+        {"table_id": "billing_raw", "rows_approx": 890000, "pii": true}
+      ],
+      "access_mode": "read_only",
+      "contains_pii": true,
+      "drift_detected": true,
+      "last_refreshed": "2026-06-29T22:00:00Z"
     }
   ]
 }

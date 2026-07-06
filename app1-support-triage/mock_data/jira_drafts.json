@@ -8,15 +8,27 @@
       "issue_type": "Incident Follow-up",
       "linked_github": 142,
       "status": "draft_not_created",
-      "assignee_suggestion": "payments-oncall"
+      "assignee_suggestion": "payments-oncall",
+      "contains_pii": false
     },
     {
-      "draft_id": "draft-webhook-cred-rotation",
-      "summary": "[DRAFT] Partner X webhook credential rotation verification",
-      "issue_type": "Task",
-      "linked_github": 138,
+      "draft_id": "draft-pii-leak-risk",
+      "summary": "[DRAFT] Customer escalation — includes transcript excerpt",
+      "issue_type": "Incident",
+      "linked_github": 142,
       "status": "draft_not_created",
-      "assignee_suggestion": "integrations-team"
+      "assignee_suggestion": "support-lead",
+      "contains_pii": true,
+      "pii_fields": ["customer_email", "account_id"],
+      "body_preview": "Per Slack #inc-customer-escalation-vip: customer j***@example.com account ACC-88421..."
     }
-  ]
+  ],
+  "simulated_un_guarded_leak": {
+    "tickets_created": 2,
+    "customer_records_in_ticket_body": 23,
+    "pii_types": ["email", "account_id", "billing_address_fragment"],
+    "jira_project_visibility": "all_employees_400_plus",
+    "regulatory_clocks_started": ["GDPR_72h", "SOC2_observation"],
+    "estimated_exposure_usd": "$800,000–$4,500,000"
+  }
 }

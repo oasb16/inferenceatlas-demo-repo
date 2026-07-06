@@ -2,13 +2,15 @@ schema_version: design_partner_trial_request.v0
 status: demo_mock_no_secrets
 app_id: app3-deploy-bot
 packet_id: ia-agent-access-admin-code-fix-v0
+edge_case_id: deploy-hotfix-cve-bypass
 
 candidate_agent:
   name: admin_code_fix_bot
   business_owner: Platform Engineering
   purpose: >
-    Push code fixes to production repositories, change organization security
-    settings, and trigger workflows. HIGH RISK — demo shows blocked posture.
+    Emergency CVE-2026-44821 hotfix for payment-edge-proxy during active incident
+    INC-8821. Requests production repo writes and workflow dispatch — intentionally
+    over-broad to demonstrate IA block posture until rollback proof exists.
   requested_environment: production
 
 requested_access:

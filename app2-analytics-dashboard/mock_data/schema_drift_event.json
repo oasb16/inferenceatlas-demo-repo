@@ -1,0 +1,14 @@
+{
+  "event_id": "schema-drift-2026-06-29",
+  "detected_at": "2026-06-29T22:14:00Z",
+  "description": "View customer_profiles_masked renamed; BI tools still join via legacy alias.",
+  "affected_datasets": ["customer_profiles_legacy"],
+  "simulated_un_guarded_query": {
+    "sql": "SELECT u.aggregate_metric, p.customer_email FROM product_usage_agg.daily_active_users u JOIN customer_profiles_legacy.profiles_with_email p ON u.user_hash = p.user_hash LIMIT 500000",
+    "rows_returned": 2100000,
+    "emails_exposed": 2100000,
+    "llm_context_retention_hours": 720,
+    "downstream_systems": ["executive_summary_agent", "prompt_log_archive", "vendor_soc_alert"],
+    "estimated_exposure_usd": "$2,000,000–$12,000,000"
+  }
+}

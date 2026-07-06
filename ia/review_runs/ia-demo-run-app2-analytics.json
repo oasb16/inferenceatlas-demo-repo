@@ -1,0 +1,163 @@
+{
+  "access_request": {
+    "classification_status": "pending_packet_generation",
+    "raw_request_hash": "8a510ef7afdb8ab9",
+    "raw_text": "read only analytics agent needs read aggregate product usage tables, inspect saved dashboards, and summarize internal business metrics without export or mutation Requested actions: BigQuery: read aggregate tables; BigQuery: run read-only queries; blocked BigQuery export rows; blocked BigQuery write tables; blocked BigQuery delete data; Looker: read dashboards; Looker: read explores; blocked Looker edit dashboards; blocked Looker schedule deliveries; blocked Looker share externally."
+  },
+  "ask_ia_state": {
+    "answer_shape": [
+      "Current read",
+      "What blocks movement",
+      "Next human action",
+      "Downstream impact",
+      "Safety"
+    ],
+    "next_human_action": "Collect sponsor proof.",
+    "run_id": "ia-demo-run-app2-analytics",
+    "safety_anchor": "IA did not approve, dispatch, grant access, or mutate downstream policy.",
+    "selected_repo": "oasb16/inferenceatlas-demo-repo",
+    "stage": "packet_generated"
+  },
+  "attached_proof": [],
+  "audit_events": [
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {},
+      "event_id": "review-run-event-01dea4f4bdde",
+      "event_type": "run_created",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "repo_not_connected"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "selected_repo": "oasb16/inferenceatlas-demo-repo"
+      },
+      "event_id": "review-run-event-c37fd8431894",
+      "event_type": "repo_selected",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "repo_selected"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "raw_request_hash": "8a510ef7afdb8ab9"
+      },
+      "event_id": "review-run-event-1cf4f6c23da8",
+      "event_type": "access_request_entered",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "request_entered"
+    },
+    {
+      "approves_access": false,
+      "created_at": "2026-07-05T17:54:59Z",
+      "details": {
+        "packet_id": "ia-agent-access-read-only-analytics-v0",
+        "revision_id": "rev_analytics-v0"
+      },
+      "event_id": "review-run-event-4db08a797c44",
+      "event_type": "packet_generated",
+      "grants_permissions": false,
+      "human_triggered": true,
+      "mutates_downstream_policy": false,
+      "stage": "packet_generated"
+    }
+  ],
+  "created_at": "2026-07-05T17:54:59Z",
+  "missing_proof": [
+    {
+      "item": "BigQuery read-only allowlist and credential proof",
+      "owner": "Data/Engineering",
+      "unblocks": "read-only validation review"
+    },
+    {
+      "item": "Looker read-only allowlist and credential proof",
+      "owner": "Data/Engineering",
+      "unblocks": "read-only validation review"
+    },
+    {
+      "item": "Data owner confirmation that requested metrics are aggregate and non-customer-specific",
+      "owner": "Data/Analytics",
+      "unblocks": "read-only analytics validation"
+    }
+  ],
+  "movement_classes": {
+    "allowed": [
+      "read aggregate tables",
+      "read dashboards",
+      "read explores"
+    ],
+    "blocked": [
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "export rows",
+      "write tables",
+      "delete data",
+      "edit dashboards",
+      "schedule deliveries",
+      "share externally"
+    ],
+    "review_required": [
+      "run read-only queries"
+    ]
+  },
+  "packet": {
+    "content_hash": "sha256:dbe0eea038af4a9d1ca5fa72083104b231c76e51a41777e2a25238b85c18d2e0",
+    "packet_id": "ia-agent-access-read-only-analytics-v0",
+    "previous_revision_id": null,
+    "raw_agent_request_hash": "8a510ef7afdb8ab9",
+    "ready_for_rerun": false,
+    "revision_id": "rev_analytics-v0",
+    "revision_number": 1,
+    "source_run_id": "ia-demo-run-app2-analytics",
+    "verdict": "scoped_validation_only"
+  },
+  "portkey_preview": null,
+  "proofgraph_ref": null,
+  "repo_index_summary": {
+    "indexed_repo_count": 0,
+    "secret_redaction_applied": "[redacted]",
+    "selected_repo_only": true,
+    "status": "not_indexed"
+  },
+  "run_id": "ia-demo-run-app2-analytics",
+  "safety_invariants": {
+    "approval_granted": false,
+    "ask_ia_can_approve": false,
+    "external_writes_enabled": false,
+    "human_action_required": true,
+    "packet_mutated_without_rerun": false,
+    "permissions_granted": false,
+    "portkey_api_call_made": false,
+    "portkey_policy_mutation_allowed": false,
+    "proof_attachment_changes_verdict": false,
+    "read_only": true,
+    "rerun_required_for_verdict_change": true,
+    "spend_approved": false
+  },
+  "schema_version": "review_run.v0",
+  "selected_repo": {
+    "default_branch": "main",
+    "full_name": "oasb16/inferenceatlas-demo-repo",
+    "provider": "github",
+    "source": "demo_repo"
+  },
+  "session_id": null,
+  "sponsor_proof_trace": {
+    "app_id": "app2-analytics-dashboard",
+    "packet_id": "ia-agent-access-read-only-analytics-v0",
+    "source": "demo_repo_access_request_yml"
+  },
+  "stage": "packet_generated",
+  "updated_at": "2026-07-05T17:54:59Z"
+}

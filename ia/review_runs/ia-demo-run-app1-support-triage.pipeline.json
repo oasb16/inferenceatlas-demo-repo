@@ -1,0 +1,31 @@
+{
+  "access_request_text": "support triage agent needs read issue and incident context, summarize support escalation signals, and prepare draft follow-up work for a human support lead Requested actions: GitHub: read issues; GitHub: read labels; blocked GitHub edit issues; blocked GitHub dispatch workflows; Slack: summarize named incident channels; blocked Slack post messages; blocked Slack read DMs; Jira: propose draft tickets; blocked Jira create production tickets; blocked Jira change status.",
+  "app_id": "app1-support-triage",
+  "content_hash": "sha256:3f259150bc9ed951ba169188733fc18fd367be6d7e23b56cd2a8481ce3e14185",
+  "decision_verdict": "Do not approve production tool access yet.",
+  "iapkt_path": "ia/packets/oasb16_inferenceatlas-demo-repo/ia-agent-access-support-triage-v0.iapkt",
+  "movement_classes": {
+    "allowed": [
+      "read issues",
+      "read labels"
+    ],
+    "blocked": [
+      "create labels",
+      "repo admin",
+      "org-wide write",
+      "secrets",
+      "edit issues",
+      "dispatch workflows",
+      "post messages",
+      "read DMs",
+      "create production tickets",
+      "change status"
+    ],
+    "review_required": [
+      "summarize named incident channels",
+      "propose draft tickets"
+    ]
+  },
+  "packet_id": "ia-agent-access-support-triage-v0",
+  "run_id": "ia-demo-run-app1-support-triage"
+}
